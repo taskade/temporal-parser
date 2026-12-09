@@ -69,7 +69,8 @@
     "lint:fix": "eslint src --ext .ts --fix",
     "changeset": "changeset",
     "version": "changeset version",
-    "release": "changeset publish"
+    "release": "changeset publish",
+    "release:jsr": "npx --yes jsr@0.16.1 publish --set-version $npm_package_version"
   },
   "devDependencies": {
     "@changesets/cli": "^2.29.8",

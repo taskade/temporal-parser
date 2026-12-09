@@ -2,7 +2,7 @@
 
 A lexer and parser for ISO 8601, RFC 3339, and IXDTF temporal expressions, built with compiler design principles.
 
-By [Stan Chang](https://lxcid.com/) ([@lxcid](https://github.com/lxcid)).
+By [Stan Chang](https://lxcid.com/) ([@lxcid](https://github.com/lxcid)). Used in production by [Taskade](https://www.taskade.com) for the date and time fields of its projects and automations.
 
 [![npm](https://img.shields.io/npm/v/@taskade/temporal-parser?style=flat-square&color=FF2D60)](https://www.npmjs.com/package/@taskade/temporal-parser)
 [![npm downloads](https://img.shields.io/npm/dm/@taskade/temporal-parser?style=flat-square)](https://www.npmjs.com/package/@taskade/temporal-parser)
@@ -18,7 +18,7 @@ This library lexes and parses a temporal *string* into a typed AST (and stringif
 | Need | Use |
 | --- | --- |
 | ISO 8601 / RFC 3339 / IXDTF / durations / ranges → AST | **this package** |
-| Date/time *values*, arithmetic, calendars | [TC39 Temporal](https://tc39.es/proposal-temporal/docs/) (`PlainDate.from`, …). Temporal has no general `parse()` for these forms — feed it fields from the AST |
+| Date/time *values*, arithmetic, calendars | [TC39 Temporal](https://tc39.es/proposal-temporal/docs/) (`PlainDate.from`, …). Temporal has no general `parse()` for these forms, so feed it fields from the AST |
 | Format, locale, “add 3 days” on a `Date` | [luxon](https://github.com/moment/luxon) or [date-fns](https://github.com/date-fns/date-fns) |
 
 ## Features
@@ -38,6 +38,14 @@ npm install @taskade/temporal-parser
 ```
 
 ## Quick Start
+
+```typescript
+import { parseTemporal, stringifyTemporal } from '@taskade/temporal-parser';
+const ast = parseTemporal('2025-01-12T10:00:00+0530[Asia/Kolkata]'); // { kind: 'DateTime', date, time, offset, timeZone, annotations }
+stringifyTemporal(ast); // '2025-01-12T10:00:00+05:30[Asia/Kolkata]'
+```
+
+More examples:
 
 ```typescript
 import { parseTemporal } from '@taskade/temporal-parser';
@@ -190,9 +198,9 @@ stringifyDuration({ kind: 'Duration', years: 1, months: 2, raw: 'P1Y2M', annotat
 ## Motivation
 
 Time is one of the most complex human inventions.
-Leap years, calendars, time zones, daylight saving rules, cultural conventions—every attempt to model time exposes exceptions and edge cases. Even today, we still struggle to write correct and maintainable code for something as fundamental as dates and times.
+Leap years, calendars, time zones, daylight saving rules, cultural conventions: every attempt to model time exposes exceptions and edge cases. Even today, we still struggle to write correct and maintainable code for something as fundamental as dates and times.
 
-Despite its wide adoption, ISO 8601 / RFC 3339 is incomplete. It lacks proper support for time zones beyond numeric offsets, forcing real-world systems to rely on extensions such as IXDTF (inspired by Java's ZonedDateTime). Unfortunately, only very recent tools—and the latest generation of LLMs—have begun to meaningfully understand these formats.
+Despite its wide adoption, ISO 8601 / RFC 3339 is incomplete. It lacks proper support for time zones beyond numeric offsets, forcing real-world systems to rely on extensions such as IXDTF (inspired by Java's ZonedDateTime). Unfortunately, only very recent tools (and the latest generation of LLMs) have begun to meaningfully understand these formats.
 
 In JavaScript and TypeScript, temporal parsing remains especially difficult. No single data structure can fully represent time. Instead, we are left with a wide variety of string representations, each with different semantics and assumptions.
 
@@ -207,7 +215,7 @@ This project tackles the problem head-on.
 
 This repository treats temporal parsing as a compiler problem.
 
-Instead of relying on fragile regexes or opinionated parsers, we apply classic compiler techniques—lexing and parsing—to temporal strings. Our goal is not to impose a single "correct" interpretation of time, but to make the structure of temporal expressions explicit and programmable.
+Instead of relying on fragile regexes or opinionated parsers, we apply classic compiler techniques (lexing and parsing) to temporal strings. Our goal is not to impose a single "correct" interpretation of time, but to make the structure of temporal expressions explicit and programmable.
 
 What makes this project different is that we intentionally expose the lexer.
 - The lexer is designed to be generic and logic-light
@@ -312,7 +320,7 @@ import type {
 
 ## Related
 
-- [`@taskade/uri-parser`](https://github.com/taskade/uri-parser) — same compiler approach for URIs (RFC 3986)
+- [`@taskade/uri-parser`](https://github.com/taskade/uri-parser) - same compiler approach for URIs (RFC 3986)
 
 ## Contributing
 

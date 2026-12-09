@@ -41,7 +41,9 @@
     "compiler",
     "timezone",
     "duration",
-    "date"
+    "date",
+    "date-parser",
+    "typescript"
   ],
   "files": [
     "dist/cjs",

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/taskade/temporal-parser/main/assets/social-preview.png" alt="Banner for taskade/temporal-parser with the line Parse date and time strings into a typed AST. A code card shows parseTemporal on a date and time string and on a duration string, with the kind of each result. Chips name TypeScript, ISO 8601, RFC 3339 and IXDTF." width="640">
+</p>
+
 # Temporal Parser
 
 A lexer and parser for ISO 8601, RFC 3339, and IXDTF temporal expressions, built with compiler design principles.
@@ -10,6 +14,12 @@ By [Stan Chang](https://lxcid.com/) ([@lxcid](https://github.com/lxcid)). Used i
 [![License: MIT](https://img.shields.io/github/license/taskade/temporal-parser?style=flat-square)](./LICENSE.md)
 
 **Try it:** [interactive playground](https://lxcid.com/tools/temporal-playground/) · write-up: [announcing @taskade/temporal-parser](https://lxcid.com/2026/01/15/announcing-temporal-parser/) · sibling: [`@taskade/uri-parser`](https://github.com/taskade/uri-parser)
+
+## Installation
+
+```bash
+npm install @taskade/temporal-parser
+```
 
 ## When to use this
 
@@ -30,12 +40,6 @@ This library lexes and parses a temporal *string* into a typed AST (and stringif
 - **Small footprint**: ~18KB minified
 - **Dual module support**: ESM and CommonJS builds
 - **Well tested**: 91% test coverage with 461 test cases
-
-## Installation
-
-```bash
-npm install @taskade/temporal-parser
-```
 
 ## Quick Start
 

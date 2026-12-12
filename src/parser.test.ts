@@ -454,6 +454,53 @@ describe('parseTemporal', () => {
       });
     });
 
+    it('should parse fractional hours', () => {
+      const ast = parseTemporal('PT0.5H');
+      expect(ast).toMatchObject({
+        kind: 'Duration',
+        hours: 0,
+        hoursFraction: '5',
+        raw: 'PT0.5H',
+      });
+    });
+
+    it('should parse fractional minutes', () => {
+      const ast = parseTemporal('PT1.5M');
+      expect(ast).toMatchObject({
+        kind: 'Duration',
+        minutes: 1,
+        minutesFraction: '5',
+        raw: 'PT1.5M',
+      });
+    });
+
+    it('should parse fractional hours and minutes with comma (European format)', () => {
+      expect(parseTemporal('PT0,5H')).toMatchObject({
+        hours: 0,
+        hoursFraction: '5',
+        raw: 'PT0,5H',
+      });
+      expect(parseTemporal('PT1,25M')).toMatchObject({
+        minutes: 1,
+        minutesFraction: '25',
+        raw: 'PT1,25M',
+      });
+    });
+
+    it('should not set a fraction field when no fraction is given', () => {
+      const ast = parseTemporal('PT2H30M45S');
+      expect(ast).not.toHaveProperty('hoursFraction');
+      expect(ast).not.toHaveProperty('minutesFraction');
+      expect(ast).not.toHaveProperty('secondsFraction');
+    });
+
+    it.each(['P1.5Y', 'P1.5M', 'P1.5W', 'P1.5D', 'P1,5D', 'P1Y2.5M'])(
+      'should throw on a fraction on a date unit (%s)',
+      (input) => {
+        expect(() => parseTemporal(input)).toThrow(ParseError);
+      },
+    );
+
     it('should parse combined time parts', () => {
       const ast = parseTemporal('PT2H30M45S');
       expect(ast).toMatchObject({

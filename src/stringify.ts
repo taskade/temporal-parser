@@ -184,10 +184,18 @@ export function stringifyDuration(duration: DurationAst): string {
   if (hasTimePart) {
     result += 'T';
     if (duration.hours != null) {
-      result += `${duration.hours}H`;
+      result += `${duration.hours}`;
+      if (duration.hoursFraction != null && duration.hoursFraction.length > 0) {
+        result += `.${duration.hoursFraction}`;
+      }
+      result += 'H';
     }
     if (duration.minutes != null) {
-      result += `${duration.minutes}M`;
+      result += `${duration.minutes}`;
+      if (duration.minutesFraction != null && duration.minutesFraction.length > 0) {
+        result += `.${duration.minutesFraction}`;
+      }
+      result += 'M';
     }
     if (duration.seconds != null) {
       result += `${duration.seconds}`;

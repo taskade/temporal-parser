@@ -98,7 +98,7 @@ const bcDate = parseTemporal('-0044-03-15');
 - Date parts: `P1Y2M3D` (1 year, 2 months, 3 days)
 - Time parts: `PT4H5M6S` (4 hours, 5 minutes, 6 seconds)
 - Combined: `P1Y2M3DT4H5M6S`
-- Fractional seconds: `PT1.5S` or `PT1,5S` (comma normalized to dot)
+- Fractional hours, minutes and seconds: `PT0.5H`, `PT1.5M`, `PT1.5S` or `PT1,5S` (comma normalized to dot). A fraction on a date unit such as `P1.5D` throws a `ParseError`
 
 ### IXDTF Annotations
 - Calendar: `[u-ca=gregory]`

@@ -78,7 +78,11 @@ export type DurationAst = {
   weeks?: number;
   days?: number;
   hours?: number;
+  // fractional hours (e.g., PT0.5H)
+  hoursFraction?: string;
   minutes?: number;
+  // fractional minutes (e.g., PT1.5M)
+  minutesFraction?: string;
   seconds?: number;
   // fractional seconds (e.g., PT1.5S)
   secondsFraction?: string;

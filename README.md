@@ -92,6 +92,7 @@ const bcDate = parseTemporal('-0044-03-15');
 - With seconds: `T10:30:45`
 - With fractional seconds: `T10:30:45.123456789`
 - European format (comma): `T10:30:45,123` (normalized to dot in output)
+- Standalone, with no date: `10:30`, `10:30:45`, `10:30:45.123`, or with the `T` prefix (`T10:30:45`). Returns a `TimeAst`. Hours must be 00-23, minutes and seconds 00-59
 
 ### Timezones
 - UTC: `Z`
@@ -242,6 +243,7 @@ Main parser function that accepts an ISO 8601 / IXDTF string and returns an AST.
 
 **Returns:** One of:
 - `DateTimeAst` - A datetime value with optional timezone and annotations
+- `TimeAst` - A standalone time of day (`10:30:45`), with no date
 - `DurationAst` - A duration value (P...)
 - `RangeAst` - A range between two values
 

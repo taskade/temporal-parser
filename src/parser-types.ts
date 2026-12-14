@@ -1,7 +1,7 @@
 // parser-types.ts
 // AST types for the parser
 
-export type TemporalAst = RangeAst | ValueAst;
+export type TemporalAst = RangeAst | ValueAst | TimeAst;
 
 export type RangeAst = {
   kind: 'Range';

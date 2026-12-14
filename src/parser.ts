@@ -4,6 +4,7 @@
 // - date/time (with optional fractional seconds)
 // - timezone: Z | numeric offset (+08:00, -0530, +09) | bracket TZ id [Asia/Singapore]
 // - duration: P... with optional T part
+// - standalone time of day: hh:mm[:ss[.fff]], with or without a leading T
 // - range: <expr> "/" <expr> where each side can be dateTime/date/duration, and either side may be empty (open range)
 // - bracket extensions like [u-ca=gregory], [u-tz=Asia/Singapore], etc. (stored as key/value pairs)
 
@@ -64,6 +65,13 @@ class Parser {
       return { kind: 'Range', start: null, end };
     }
 
+    // Standalone time of day, without a date (ISO 8601 clause 5.4)
+    if (this.atStandaloneTime()) {
+      const time = this.parseStandaloneTime();
+      this.eat(TokType.EOF);
+      return time;
+    }
+
     const first = this.parseValueOrNull();
     // If first is null, only valid if it's "/" (handled above). So error:
     if (!first) {
@@ -93,6 +101,40 @@ class Parser {
 
     // Otherwise parse a date/datetime (common case)
     return this.parseDateTime();
+  }
+
+  // -------- Standalone time parsing --------
+  // Supports (ISO 8601 clause 5.4):
+  //  - hh:mm
+  //  - hh:mm:ss
+  //  - hh:mm:ss.sss (or a comma as the decimal separator)
+  //  - the same forms with a leading T (time designator), e.g. T12:30:00
+  // A date-less time has no offset, timezone or annotations in the AST, and is not
+  // accepted as a range endpoint.
+  private atStandaloneTime(): boolean {
+    if (this.at(TokType.T)) {
+      return this.peek(1).type === TokType.Number;
+    }
+    return this.at(TokType.Number) && this.peek(1).type === TokType.Colon;
+  }
+
+  private parseStandaloneTime(): TimeAst {
+    this.tryEat(TokType.T);
+    const time = this.parseTime();
+
+    // Unlike the time part of a DateTime, a standalone time is range-checked.
+    // Seconds stop at 59, the same as parseTimeString().
+    if (time.hour > 23) {
+      throw new ParseError(`Invalid hour: ${time.hour}. Hours must be between 00-23`, this.i);
+    }
+    if (time.minute > 59) {
+      throw new ParseError(`Invalid minute: ${time.minute}. Minutes must be between 00-59`, this.i);
+    }
+    if (time.second !== undefined && time.second > 59) {
+      throw new ParseError(`Invalid second: ${time.second}. Seconds must be between 00-59`, this.i);
+    }
+
+    return time;
   }
 
   // -------- DateTime parsing --------

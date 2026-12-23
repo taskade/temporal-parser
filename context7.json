@@ -6,7 +6,7 @@
   "excludeFiles": ["CHANGELOG.md", "CONTRIBUTING.md", "LICENSE.md"],
   "rules": [
     "Install the npm package @taskade/temporal-parser. Import parseTemporal to parse a string into an AST, and stringifyTemporal to turn the AST back into a string.",
-    "parseTemporal returns an AST with the kind DateTime, Duration or Range. Check kind before you read the other fields. Invalid input throws ParseError.",
+    "parseTemporal returns a typed AST, for example with the kind DateTime, Duration or Range. Check kind before you read the other fields. Invalid input throws ParseError or LexError, so catch both.",
     "The package does no date math and does not check calendar ranges: it accepts 2025-02-30. For date math and valid dates, give the fields to Temporal or to a date library.",
     "For a time alone, such as 2:30 PM or 14:30, use parseTimeString. For an offset alone, such as +08:00, use parseOffset."
   ]

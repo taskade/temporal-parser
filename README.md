@@ -245,7 +245,7 @@ Main parser function that accepts an ISO 8601 / IXDTF string and returns an AST.
 - `DurationAst` - A duration value (P...)
 - `RangeAst` - A range between two values
 
-**Throws:** `ParseError` if the input is invalid.
+**Throws:** `LexError` for a character or a bracket that the lexer cannot read, and `ParseError` for other invalid input.
 
 ### `lexTemporal(input: string): Token[]`
 
@@ -286,7 +286,7 @@ Parses a standalone time string in various formats.
 
 **Returns:** `TimeAst` object compatible with `Temporal.PlainTime.from()`
 
-**Throws:** `ParseError` if the input is invalid
+**Throws:** `LexError` for a character that the lexer cannot read, and `ParseError` for other invalid input
 
 ### `stringifyTemporal(ast: TemporalAst): string`
 

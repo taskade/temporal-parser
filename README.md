@@ -37,9 +37,9 @@ This library lexes and parses a temporal *string* into a typed AST (and stringif
 - **Extensible architecture**: Exposed lexer allows custom parser implementations
 - **Zero dependencies**: No external runtime dependencies
 - **Type-safe**: Written in TypeScript with full type definitions
-- **Small footprint**: ~18KB minified
+- **Small footprint**: ~12KB minified, ~4KB with gzip
 - **Dual module support**: ESM and CommonJS builds
-- **Well tested**: 91% test coverage with 461 test cases
+- **Well tested**: 94% test coverage with 461 test cases
 
 ## Quick Start
 
@@ -245,7 +245,7 @@ Main parser function that accepts an ISO 8601 / IXDTF string and returns an AST.
 - `DurationAst` - A duration value (P...)
 - `RangeAst` - A range between two values
 
-**Throws:** `ParseError` if the input is invalid.
+**Throws:** `LexError` for a character or a bracket that the lexer cannot read, and `ParseError` for other invalid input.
 
 ### `lexTemporal(input: string): Token[]`
 
@@ -286,7 +286,7 @@ Parses a standalone time string in various formats.
 
 **Returns:** `TimeAst` object compatible with `Temporal.PlainTime.from()`
 
-**Throws:** `ParseError` if the input is invalid
+**Throws:** `LexError` for a character that the lexer cannot read, and `ParseError` for other invalid input
 
 ### `stringifyTemporal(ast: TemporalAst): string`
 
@@ -325,6 +325,7 @@ import type {
 ## Related
 
 - [`@taskade/uri-parser`](https://github.com/taskade/uri-parser) - same compiler approach for URIs (RFC 3986)
+- [More open source from Taskade](https://github.com/taskade) - the [MCP server](https://github.com/taskade/mcp), the [agent skills](https://github.com/taskade/skills) and the [CLI](https://github.com/taskade/cli)
 
 ## Contributing
 

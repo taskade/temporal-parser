@@ -1,0 +1,13 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Temporal Parser",
+  "description": "TypeScript lexer and parser for ISO 8601, RFC 3339 and IXDTF strings that returns a typed AST for date-times, offsets, time zones, durations and ranges, and turns the AST back into a string.",
+  "excludeFolders": ["src", "scripts", "node_modules", ".changeset"],
+  "excludeFiles": ["CHANGELOG.md", "CONTRIBUTING.md", "LICENSE.md"],
+  "rules": [
+    "Install the npm package @taskade/temporal-parser. Import parseTemporal to parse a string into an AST, and stringifyTemporal to turn the AST back into a string.",
+    "parseTemporal returns a typed AST, for example with the kind DateTime, Duration or Range. Check kind before you read the other fields. Invalid input throws ParseError or LexError, so catch both.",
+    "The package does no date math and does not check calendar ranges: it accepts 2025-02-30. For date math and valid dates, give the fields to Temporal or to a date library.",
+    "For a time alone, such as 2:30 PM or 14:30, use parseTimeString. For an offset alone, such as +08:00, use parseOffset."
+  ]
+}

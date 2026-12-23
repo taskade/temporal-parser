@@ -31,7 +31,8 @@ import type { TimeAst } from './parser-types.js';
  *
  * @param input - The time string to parse
  * @returns TimeAst object with hour, minute, and optional second/fraction
- * @throws ParseError if the input is invalid
+ * @throws LexError for a character that the lexer cannot read
+ * @throws ParseError for other invalid input
  */
 export function parseTimeString(input: string): TimeAst {
   const trimmed = input.trim();

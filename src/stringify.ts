@@ -33,6 +33,9 @@ export function stringifyTemporal(ast: TemporalAst): string {
   if (ast.kind === 'Duration') {
     return stringifyDuration(ast);
   }
+  if (ast.kind === 'Time') {
+    return stringifyTime(ast);
+  }
   return stringifyDateTime(ast);
 }
 

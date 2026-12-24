@@ -483,6 +483,11 @@ describe('round-trip parsing', () => {
     '2025-01-12T10:00:00+08:00[Asia/Singapore]',
     '2025-01-12T10:00:00Z[u-ca=gregory]',
     '2025-01-12T10:00:00+08:00[Asia/Singapore][u-ca=gregory]',
+    '12:30',
+    '12:30:00',
+    '12:30:45.123',
+    '00:00:00',
+    '23:59:59.999999999',
     'P1Y',
     'P1Y2M',
     'P1Y2M3D',
@@ -531,6 +536,18 @@ describe('format normalization', () => {
     const ast = parseTemporal('2025-01-12T10:30:45,123');
     const result = stringifyTemporal(ast);
     expect(result).toBe('2025-01-12T10:30:45.123');
+  });
+
+  it('should normalize a T-prefixed standalone time by dropping the T', () => {
+    const ast = parseTemporal('T12:30:00');
+    const result = stringifyTemporal(ast);
+    expect(result).toBe('12:30:00');
+  });
+
+  it('should normalize comma in a standalone time to dot', () => {
+    const ast = parseTemporal('12:30:45,123');
+    const result = stringifyTemporal(ast);
+    expect(result).toBe('12:30:45.123');
   });
 
   it('should normalize comma in duration to dot', () => {

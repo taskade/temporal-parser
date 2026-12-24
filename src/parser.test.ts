@@ -149,6 +149,113 @@ describe('parseTemporal', () => {
     });
   });
 
+  describe('standalone time parsing (ISO 8601 clause 5.4)', () => {
+    it('should parse hh:mm:ss', () => {
+      expect(parseTemporal('12:30:00')).toEqual({
+        kind: 'Time',
+        hour: 12,
+        minute: 30,
+        second: 0,
+        fraction: undefined,
+      });
+    });
+
+    it('should parse reduced precision hh:mm', () => {
+      expect(parseTemporal('12:30')).toEqual({
+        kind: 'Time',
+        hour: 12,
+        minute: 30,
+        second: undefined,
+        fraction: undefined,
+      });
+    });
+
+    it('should parse hh:mm:ss.sss', () => {
+      expect(parseTemporal('12:30:45.123')).toMatchObject({
+        kind: 'Time',
+        hour: 12,
+        minute: 30,
+        second: 45,
+        fraction: '123',
+      });
+    });
+
+    it('should parse fractional seconds with comma (European format)', () => {
+      expect(parseTemporal('12:30:45,123')).toMatchObject({
+        kind: 'Time',
+        second: 45,
+        fraction: '123',
+      });
+    });
+
+    it('should parse high-precision fractional seconds', () => {
+      expect(parseTemporal('23:59:59.999999999')).toMatchObject({
+        kind: 'Time',
+        hour: 23,
+        minute: 59,
+        second: 59,
+        fraction: '999999999',
+      });
+    });
+
+    it('should parse the T-prefixed forms', () => {
+      expect(parseTemporal('T12:30:00')).toMatchObject({
+        kind: 'Time',
+        hour: 12,
+        minute: 30,
+        second: 0,
+      });
+      expect(parseTemporal('T12:30')).toMatchObject({ kind: 'Time', hour: 12, minute: 30 });
+      expect(parseTemporal('T12:30:45.5')).toMatchObject({
+        kind: 'Time',
+        second: 45,
+        fraction: '5',
+      });
+    });
+
+    it('should return the same AST with or without the T prefix', () => {
+      expect(parseTemporal('T12:30:00')).toEqual(parseTemporal('12:30:00'));
+    });
+
+    it('should parse the boundaries of the day', () => {
+      expect(parseTemporal('00:00:00')).toMatchObject({ hour: 0, minute: 0, second: 0 });
+      expect(parseTemporal('23:59:59')).toMatchObject({ hour: 23, minute: 59, second: 59 });
+    });
+
+    it('should reject an hour above 23', () => {
+      expect(() => parseTemporal('24:00')).toThrow(ParseError);
+      expect(() => parseTemporal('25:00')).toThrow('Invalid hour: 25');
+      expect(() => parseTemporal('T25:00:00')).toThrow(ParseError);
+    });
+
+    it('should reject a minute above 59', () => {
+      expect(() => parseTemporal('12:60')).toThrow('Invalid minute: 60');
+      expect(() => parseTemporal('T12:60:00')).toThrow(ParseError);
+    });
+
+    it('should reject a second above 59, as parseTimeString does', () => {
+      expect(() => parseTemporal('12:30:60')).toThrow('Invalid second: 60');
+      expect(() => parseTemporal('12:30:61')).toThrow('Invalid second: 61');
+    });
+
+    it('should reject incomplete or malformed times', () => {
+      expect(() => parseTemporal('12:')).toThrow(ParseError);
+      expect(() => parseTemporal('12:30:')).toThrow(ParseError);
+      expect(() => parseTemporal('T12')).toThrow(ParseError);
+      expect(() => parseTemporal('T')).toThrow(ParseError);
+      expect(() => parseTemporal('12:30:00.')).toThrow(ParseError);
+      expect(() => parseTemporal('12:30 extra')).toThrow(ParseError);
+    });
+
+    it('should still parse a datetime with a time part the same way', () => {
+      expect(parseTemporal('2025-01-07T12:30:00')).toMatchObject({
+        kind: 'DateTime',
+        date: { year: 2025, month: 1, day: 7 },
+        time: { kind: 'Time', hour: 12, minute: 30, second: 0 },
+      });
+    });
+  });
+
   describe('timezone parsing', () => {
     it('should parse Z timezone', () => {
       const ast = parseTemporal('2025-01-07T10:00:00Z');

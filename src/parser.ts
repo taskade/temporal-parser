@@ -303,11 +303,13 @@ class Parser {
   // -------- Duration parsing --------
   // Grammar (subset):
   //   P (Y M W D)* (T (H M S)*)?
+  // A decimal fraction (. or ,) is allowed on H, M (minutes) and S only.
   // Examples:
   //   P1Y2M
   //   P3W
   //   P10DT2H30M
   //   PT1.5S
+  //   PT0.5H
   private parseDuration(): DurationAst {
     // Collect raw string as we parse
     const rawParts: string[] = [];
@@ -356,6 +358,15 @@ class Parser {
 
       const n = toInt(numTok.value, 'duration number', this.i);
 
+      // A decimal fraction is kept on H, M (minutes) and S, as Temporal.Duration.from() does.
+      // Dropping it on a date unit would silently change the value, so refuse it.
+      if (!inTime && fraction !== undefined && ['Y', 'M', 'W', 'D'].includes(unit)) {
+        throw new ParseError(
+          `Decimal fraction is not supported on duration unit '${unit}'`,
+          this.i,
+        );
+      }
+
       if (!inTime) {
         if (unit === 'Y') {
           dur.years = (dur.years ?? 0) + n;
@@ -371,8 +382,14 @@ class Parser {
       } else {
         if (unit === 'H') {
           dur.hours = (dur.hours ?? 0) + n;
+          if (fraction !== undefined && fraction.length > 0) {
+            dur.hoursFraction = fraction;
+          }
         } else if (unit === 'M') {
           dur.minutes = (dur.minutes ?? 0) + n;
+          if (fraction !== undefined && fraction.length > 0) {
+            dur.minutesFraction = fraction;
+          }
         } else if (unit === 'S') {
           dur.seconds = (dur.seconds ?? 0) + n;
           if (fraction !== undefined && fraction.length > 0) {

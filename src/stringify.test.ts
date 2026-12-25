@@ -292,6 +292,38 @@ describe('stringifyDuration', () => {
     expect(result).toBe('PT1.5S');
   });
 
+  it('should stringify duration with fractional hours', () => {
+    const result = stringifyDuration({
+      kind: 'Duration',
+      hours: 0,
+      hoursFraction: '5',
+      raw: 'PT0.5H',
+      annotations: [],
+    });
+    expect(result).toBe('PT0.5H');
+  });
+
+  it('should stringify duration with fractional minutes', () => {
+    const result = stringifyDuration({
+      kind: 'Duration',
+      minutes: 1,
+      minutesFraction: '5',
+      raw: 'PT1.5M',
+      annotations: [],
+    });
+    expect(result).toBe('PT1.5M');
+  });
+
+  it.each([
+    ['PT0.5H', 'PT0.5H'],
+    ['PT0,5H', 'PT0.5H'],
+    ['PT1.5M', 'PT1.5M'],
+    ['PT1,25M', 'PT1.25M'],
+    ['PT2H1.5M', 'PT2H1.5M'],
+  ])('should round-trip fractional duration %s as %s', (input, expected) => {
+    expect(stringifyTemporal(parseTemporal(input))).toBe(expected);
+  });
+
   it('should stringify duration with weeks', () => {
     const result = stringifyDuration({
       kind: 'Duration',

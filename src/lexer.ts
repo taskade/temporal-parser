@@ -23,6 +23,23 @@ import { isDigit } from './helpers/isDigit.js';
 import type { Token } from './lexer-types.js';
 import { TokType } from './lexer-types.js';
 
+/**
+ * Split a date, time, duration or range string into tokens.
+ *
+ * The lexer is permissive: it does not check that the tokens make a valid value.
+ * The last token is always `TokType.EOF`. A numeric offset stays as separate tokens
+ * until `combineTimezoneOffsets()` joins them.
+ *
+ * @param src - The string to read, for example '2025-01-12T10:00:00+08:00'
+ * @returns The tokens in the order of the string
+ * @throws {LexError} For a character that the lexer cannot read, or for a bracket with no end
+ *
+ * @example
+ * ```typescript
+ * lexTemporal('2025-01').map((token) => token.type);
+ * // ['Number', 'Dash', 'Number', 'EOF']
+ * ```
+ */
 export function lexTemporal(src: string): Token[] {
   const tokens: Token[] = [];
   let i = 0;

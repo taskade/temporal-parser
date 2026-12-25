@@ -395,6 +395,24 @@ class Parser {
 }
 
 // ---------- Public API ----------
+
+/**
+ * Parse an ISO 8601 or IXDTF string into a typed AST.
+ *
+ * Reads a date, a date with a time, a duration, or a range of these values.
+ * The parser checks the syntax, not the calendar: '2025-02-30' gives a date with day 30.
+ *
+ * @param src - The string to parse, for example '2025-01-12T10:00:00+08:00[Asia/Singapore]'
+ * @returns A `DateTimeAst`, a `DurationAst` or a `RangeAst`. Its `kind` tells which one.
+ * @throws {LexError} For a character that the lexer cannot read, or for a bracket with no end
+ * @throws {ParseError} For other invalid input
+ *
+ * @example
+ * ```typescript
+ * const ast = parseTemporal('2025-01-12');
+ * // { kind: 'DateTime', date: { kind: 'Date', year: 2025, month: 1, day: 12 }, annotations: [], ... }
+ * ```
+ */
 export function parseTemporal(src: string): TemporalAst {
   const raw = lexTemporal(src);
   const toks = combineTimezoneOffsets(raw);

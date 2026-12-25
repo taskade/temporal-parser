@@ -1,6 +1,7 @@
 // lexer-types.ts
 // Token types and interfaces for the lexer
 
+/** The type of a token from `lexTemporal()`. */
 export enum TokType {
   // Numbers: sequences of digits (0-9)
   // Examples: "2025", "01", "12", "59"
@@ -39,6 +40,7 @@ export enum TokType {
   EOF = 'EOF',
 }
 
+/** One token from `lexTemporal()`, with its text and its place in the string. */
 export type Token = {
   type: TokType;
   value: string;
@@ -46,11 +48,12 @@ export type Token = {
   end: number; // exclusive
 };
 
-// Combined token types for timezone offsets
+/** The type of a token that `combineTimezoneOffsets()` makes from several tokens. */
 export enum CombinedTokType {
   TZOffset = 'TZOffset', // +08:00, -0530, +09
 }
 
+/** One numeric offset such as `+08:00`, with the tokens that it replaces. */
 export type CombinedToken = {
   type: CombinedTokType;
   value: string;
@@ -59,4 +62,5 @@ export type CombinedToken = {
   end: number;
 };
 
+/** A token from `lexTemporal()` or from `combineTimezoneOffsets()`. */
 export type AnyToken = Token | CombinedToken;

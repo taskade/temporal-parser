@@ -15,7 +15,8 @@ export class LexError extends Error {
 }
 
 /**
- * The error for a string that has readable tokens in an invalid order or range.
+ * The error for a string that the lexer can read but that is not valid,
+ * for example a missing part, an unknown duration unit or an offset out of range.
  * `position` is the index of the token, not of the character.
  */
 export class ParseError extends Error {

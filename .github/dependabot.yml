@@ -9,5 +9,10 @@ updates:
       github-actions:
         patterns:
           - "*"
+    ignore:
+      # changesets/action v2 stops with an error when the project uses Changesets CLI v2.
+      # Remove this block together with an update of @changesets/cli to v3.
+      - dependency-name: changesets/action
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: ci

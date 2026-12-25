@@ -9,6 +9,7 @@ import {
   lexTemporal,
   ParseError,
   parseTemporal,
+  stringifyTemporal,
   TokType,
 } from './index.js';
 
@@ -50,6 +51,19 @@ describe('Public API exports', () => {
 });
 
 describe('End-to-end integration', () => {
+  it.each([
+    ['+05:30', '+05:30'],
+    ['-0330', '-03:30'],
+    ['+09', '+09:00'],
+  ])('parses offset %s after comma fractional seconds', (offset, canonical) => {
+    const ast = parseTemporal(`2025-01-07T10:30:45,001${offset}`);
+    expect(stringifyTemporal(ast)).toBe(`2025-01-07T10:30:45.001${canonical}`);
+  });
+
+  it('still rejects an invalid offset after comma fractional seconds', () => {
+    expect(() => parseTemporal('2025-01-07T10:30:45,123+05:60')).toThrow(ParseError);
+  });
+
   it('should lex and parse a simple date', () => {
     const tokens = lexTemporal('2025-01-07');
     expect(tokens).toMatchObject([

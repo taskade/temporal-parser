@@ -73,9 +73,8 @@ export function combineTimezoneOffsets(tokens: Token[]): AnyToken[] {
         return true;
       }
 
-      // After a number with dot before it (milliseconds)
-      // e.g., ...10:00:00.999+08:00 - the number before + has a dot before it
-      if (prevPrev?.type === TokType.Dot) {
+      // Fractional seconds can use either decimal separator, e.g. 10:00:00,999+08:00.
+      if (prevPrev?.type === TokType.Dot || prevPrev?.type === TokType.Comma) {
         return true;
       }
     }
